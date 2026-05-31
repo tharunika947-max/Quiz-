@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster | Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container result-page">
+        <div class="card result-card">
+            <div class="result-header">
+                <div class="trophy">🎯</div>
+                <h1>Quiz Complete!</h1>
+                <p class="player-name">{{ name }}</p>
+            </div>
+
+            <div class="score-circle">
+                <svg viewBox="0 0 120 120" class="circle-svg">
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#grad)" stroke-width="8"
+                        stroke-dasharray="{{ (percent / 100 * 339.3) | round }}, 339.3"
+                        stroke-linecap="round"
+                        transform="rotate(-90 60 60)"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="score-text">
+                    <span class="score-num">{{ score }}</span>
+                    <span class="score-total">/{{ total }}</span>
+                </div>
+            </div>
+
+            <div class="grade-badge">{{ grade }}</div>
+            <p class="percent-text">{{ percent }}% Correct</p>
+
+            <div class="review-section">
+                <h3>Answer Review</h3>
+                {% for ans in answers %}
+                <div class="review-item {{ 'correct' if ans.is_correct else 'wrong' }}">
+                    <div class="review-q">
+                        <span class="review-icon">{{ '✅' if ans.is_correct else '❌' }}</span>
+                        <span>{{ ans.question }}</span>
+                    </div>
+                    {% if not ans.is_correct %}
+                    <div class="review-answer">
+                        Your answer: <b>{{ ans.selected }}</b> &nbsp;|&nbsp; Correct: <b class="correct-ans">{{ ans.correct }}</b>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="/" class="btn btn-primary">Play Again 🔄</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

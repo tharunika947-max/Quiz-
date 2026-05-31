@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz Master | Test Your Python Skills</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">🐍</span>
+                <span class="logo-text">Python Quiz Master</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container center-page">
+            <div class="card home-card">
+                <span class="logo-large">🐍</span>
+                <h1 class="title">Python Quiz Master</h1>
+                <p class="subtitle">Master Python fundamentals with our comprehensive quiz. Test your knowledge across data types, functions, operators, and more!</p>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-num">10</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">6</span>
+                        <span class="stat-label">Topics</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num">3 min</span>
+                        <span class="stat-label">Duration</span>
+                    </div>
+                </div>
+
+                <form action="/start" method="POST" class="start-form">
+                    <div class="form-group">
+                        <label for="name">Enter your name to begin</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name..." required maxlength="50">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Start Quiz 🚀</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Python Quiz Master. Challenge yourself and level up your Python skills!</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

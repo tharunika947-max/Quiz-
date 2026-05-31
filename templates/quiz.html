@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz Master | Question {{ idx + 1 }} of {{ total }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">🐍</span>
+                <span class="logo-text">Python Quiz Master</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <header class="quiz-header">
+                <div class="player-info">👤 {{ name }}</div>
+                <div class="score-info">⭐ Score: {{ score }}/{{ total }}</div>
+            </header>
+
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ ((idx) / total * 100) | round }}%"></div>
+                </div>
+                <span class="progress-text">{{ idx + 1 }}/{{ total }}</span>
+            </div>
+
+            <div class="card quiz-card">
+                <div class="category-badge">{{ question.category }}</div>
+                <h2 class="question-text">{{ question.question }}</h2>
+
+                <form action="/answer" method="POST" id="quiz-form">
+                    <div class="options-grid">
+                        {% for option in question.options %}
+                        <label class="option-label">
+                            <input type="radio" name="option" value="{{ option }}" required>
+                            <span class="option-text">{{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        {% if idx + 1 == total %}
+                            Finish Quiz 🏁
+                        {% else %}
+                            Next Question →
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Python Quiz Master. Keep learning and improving!</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
